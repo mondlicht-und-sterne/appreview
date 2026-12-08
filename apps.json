@@ -12,7 +12,7 @@
     "autor": "Jiri Eischmann",
     "icon": "icons/meshy.jpg",
     "beschreibung": "MeshCore – Mesh-Netzwerk-Client. Nachrichten ohne Internet, über Funk-Mesh.",
-    "flathub_id": "app.meshcore.Meshy",
+    "flathub_id": "page.codeberg.sesivany.Meshy",
     "webseite": ""
   },
   {
