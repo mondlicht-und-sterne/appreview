@@ -9,7 +9,7 @@ async function load(){
 function flathubBadge(a){
   if(!a.flathub_id) return '';
   return `<a href="https://flathub.org/apps/${a.flathub_id}" target="_blank" rel="noopener" class="flathub-badge">
-    <img width="180" alt="Jetzt auf Flathub" src="https://flathub.org/api/badge?locale=de">
+    <img width="180" alt="Get it on Flathub" src="https://flathub.org/api/badge?locale=en">
   </a>`;
 }
 
@@ -31,10 +31,10 @@ function render(){
     <p>${a.beschreibung}</p>
     <div class="row">
       ${flathubBadge(a)}
-      ${a.webseite && !a.flathub_id ? `<a class="btn" href="${a.webseite}" target="_blank" rel="noopener">Zur Webseite</a>` : ''}
-      ${a.webseite && a.flathub_id ? `<a class="btn ghost" href="${a.webseite}" target="_blank" rel="noopener">Zur Webseite</a>` : ''}
+      ${a.webseite && !a.flathub_id ? `<a class="btn" href="${a.webseite}" target="_blank" rel="noopener">Go to the website</a>` : ''}
+      ${a.webseite && a.flathub_id ? `<a class="btn ghost" href="${a.webseite}" target="_blank" rel="noopener">Go to the website</a>` : ''}
     </div>
-  </div>`).join('') || '<p style="text-align:center;opacity:.5;padding:2rem">Keine App gefunden.</p>';
+  </div>`).join('') || '<p style="text-align:center;opacity:.5;padding:2rem">No app found.</p>';
 }
 
 load();
