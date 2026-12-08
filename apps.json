@@ -11,7 +11,7 @@
     "name": "Meshy",
     "autor": "Jiri Eischmann",
     "icon": "icons/Meshy.jpg",
-    "beschreibung": "MeshCore – Mesh-Netzwerk-Client. Nachrichten ohne Internet, über Funk-Mesh.",
+    "beschreibung": "MeshCore - Mesh network client. News without Internet, via wireless mesh.",
     "flathub_id": "page.codeberg.sesivany.Meshy",
     "webseite": ""
   },
@@ -19,7 +19,7 @@
     "name": "Acrylicons",
     "autor": "mondstern",
     "icon": "icons/acrylicons.jpg",
-    "beschreibung": "Acrylic Icon Theme for Linux Desktops. Compatible with KDE, GNOME, Cinnamon, XFCE. Free icontheme, Linux v5.0",
+    "beschreibung": "Acrylic Icon Theme for Linux Desktops. Compatible with KDE, GNOME, Cinnamon, XFCE.",
     "flathub_id": "",
     "webseite": "https://acrylicons.codeberg.page/"
   },
@@ -27,7 +27,7 @@
     "name": "Bazaar",
     "autor": "kolunmi",
     "icon": "icons/Bazaar.jpg",
-    "beschreibung": "Discover and manage apps. Ein moderner App-Store für GNOME, direkt mit Flathub.",
+    "beschreibung": "Discover and manage apps.",
     "flathub_id": "io.github.kolunmi.Bazaar",
     "webseite": ""
   },
@@ -35,7 +35,7 @@
     "name": "Akizip",
     "autor": "ckappgit",
     "icon": "icons/akizip.jpg",
-    "beschreibung": "A modern front-end for 7-Zip on GNOME. Archive entpacken und erstellen, ohne Terminal.",
+    "beschreibung": "A modern front-end for 7-Zip on GNOME. Unpack and create archives.",
     "flathub_id": "com.github.ckappgit.Akizip",
     "webseite": ""
   }
