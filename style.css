@@ -23,11 +23,7 @@ input::placeholder{color:rgba(255,255,255,.4)}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
 .btn{display:inline-flex;align-items:center;padding:10px 16px;border-radius:10px;background:#a78bfa;color:#0b0714;font-weight:700;text-decoration:none;font-size:.9rem}
 .btn.ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.25)}
-.btn.small{padding:8px 12px;font-size:.85rem}
-.back{display:inline-block;margin-bottom:20px;color:#c4b5fd;text-decoration:none}
-.detail-card{padding:22px}
 .footer{text-align:center;opacity:.3;font-size:.8rem;margin-top:30px;line-height:1.6}
 .flathub-badge{display:inline-block;transition:transform .15s}
 .flathub-badge:hover{transform:translateY(-2px)}
 .flathub-badge img{display:block;height:56px;width:auto}
-.detail-card .flathub-badge img{height:60px}
