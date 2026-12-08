@@ -1,0 +1,42 @@
+[
+  {
+    "name": "Vinyl",
+    "autor": "M23Snezhok",
+    "icon": "icons/vinyl.jpg",
+    "beschreibung": "Vinyl is a simple and elegant adwaita music player, which aims to provide a simple codebase for developers, while simple users get the same or more features as in other music players.",
+    "flathub_id": "page.codeberg.M23Snezhok.Vinyl",
+    "webseite": ""
+  },
+  {
+    "name": "Meshy",
+    "autor": "Jiri Eischmann",
+    "icon": "icons/meshy.jpg",
+    "beschreibung": "MeshCore – Mesh-Netzwerk-Client. Nachrichten ohne Internet, über Funk-Mesh.",
+    "flathub_id": "app.meshcore.Meshy",
+    "webseite": ""
+  },
+  {
+    "name": "Acrylicons",
+    "autor": "mondstern",
+    "icon": "icons/acrylicons.jpg",
+    "beschreibung": "Acrylic Icon Theme for Linux Desktops. Compatible with KDE, GNOME, Cinnamon, XFCE. Free icontheme, Linux v5.0",
+    "flathub_id": "",
+    "webseite": "https://acrylicons.codeberg.page/"
+  },
+  {
+    "name": "Bazaar",
+    "autor": "kolunmi",
+    "icon": "icons/bazaar.jpg",
+    "beschreibung": "Discover and manage apps. Ein moderner App-Store für GNOME, direkt mit Flathub.",
+    "flathub_id": "io.github.kolunmi.Bazaar",
+    "webseite": ""
+  },
+  {
+    "name": "Akizip",
+    "autor": "ckappgit",
+    "icon": "icons/akizip.jpg",
+    "beschreibung": "A modern front-end for 7-Zip on GNOME. Archive entpacken und erstellen, ohne Terminal.",
+    "flathub_id": "com.github.ckappgit.Akizip",
+    "webseite": ""
+  }
+]
