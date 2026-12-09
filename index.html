@@ -28,36 +28,22 @@
 <p>149 Apps im Check - nach Kategorie sortiert</p>
 
 <div id="filter"></div>
-<div id="apps"></div>
+<div id="apps">Lade Apps...</div>
 
 <script>
-const apps = [
-  {
-    name: "Firefox",
-    beschreibung: "Schneller, privater Browser",
-    kategorie: "Browser",
-    logo: "https://upload.wikimedia.org/wikipedia/commons/a/a0/Firefox_logo%2C_2019.svg",
-    flathub: "https://flathub.org/apps/org.mozilla.firefox"
-  },
-  {
-    name: "VLC",
-    beschreibung: "Spielt einfach alles ab",
-    kategorie: "Video",
-    logo: "https://upload.wikimedia.org/wikipedia/commons/e/e6/VLC_Icon.svg",
-    flathub: "https://flathub.org/apps/org.videolan.VLC"
-  },
-  {
-    name: "Beispiel ohne Flathub",
-    beschreibung: "Diese App gibt es nicht auf Flathub",
-    kategorie: "Music",
-    logo: "https://via.placeholder.com/64",
-    flathub: ""
-  }
-  // HIER kommen deine 149 Apps rein:
-  // { name: "Name", beschreibung: "...", kategorie: "Browser", logo: "LINK", flathub: "LINK" },
-];
-
+let apps = [];
 let aktiveKategorie = 'alle';
+
+fetch('apps.json')
+  .then(r => r.json())
+  .then(data => {
+    apps = data;
+    zeigeFilter();
+    zeigeApps();
+  })
+  .catch(() => {
+    document.getElementById('apps').textContent = 'apps.json nicht gefunden!';
+  });
 
 function zeigeFilter() {
   const filterBox = document.getElementById('filter');
@@ -105,9 +91,6 @@ function filterKategorie(kat) {
   zeigeFilter();
   zeigeApps();
 }
-
-zeigeFilter();
-zeigeApps();
 </script>
 </body>
 </html>
