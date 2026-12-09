@@ -13,13 +13,13 @@
   .filter-btn.aktiv { background: #a78bfa; color: black; border-color: #a78bfa; font-weight: bold; }
   #apps { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; max-width: 1100px; margin: 0 auto; }
   .app-card { background: #1e1e1e; border-radius: 16px; padding: 16px; border: 1px solid #333; display: flex; gap: 14px; align-items: flex-start; }
-  .app-logo { width: 64px; height: 64px; border-radius: 16px; object-fit: cover; background: #333; flex-shrink: 0; }
+  .app-logo { width: 64px; height: 64px; border-radius: 0; object-fit: cover; background: #333; flex-shrink: 0; display: block; }
   .app-info { flex: 1; min-width: 0; }
   .app-info b { font-size: 17px; }
   .app-info span { display: block; color: #aaa; font-size: 14px; margin-top: 4px; line-height: 1.4; }
   .kat { display: inline-block; margin-top: 8px; background: #333; padding: 4px 10px; border-radius: 12px; font-size: 12px; }
-  .flathub-badge { display: block; margin-top: 10px; }
-  .flathub-badge img { height: 28px; width: auto; }
+  .flathub-badge { display: block; margin-top: 10px; line-height: 0; }
+  .flathub-badge img { height: 28px; width: auto; display: block; }
 </style>
 </head>
 <body>
@@ -53,9 +53,8 @@ const apps = [
     logo: "https://via.placeholder.com/64",
     flathub: ""
   }
-  // HIER kommen deine 149 Apps rein, immer so:
-  // { name: "Name", beschreibung: "...", kategorie: "Browser", logo: "LINK ZUM LOGO", flathub: "LINK ZU FLATHUB" },
-  // Wenn eine App kein Flathub hat, einfach flathub: "" leer lassen
+  // HIER kommen deine 149 Apps rein:
+  // { name: "Name", beschreibung: "...", kategorie: "Browser", logo: "LINK", flathub: "LINK" },
 ];
 
 let aktiveKategorie = 'alle';
@@ -88,9 +87,9 @@ function zeigeApps() {
     const div = document.createElement('div');
     div.className = 'app-card';
     div.dataset.kategorie = app.kategorie;
-    const badge = app.flathub ? `<a class="flathub-badge" href="${app.flathub}" target="_blank" rel="noopener"><img src="https://dl.flathub.org/assets/badges/badge-en.png" alt="Get it on Flathub"></a>` : '';
+    const badge = app.flathub ? `<a class="flathub-badge" href="${app.flathub}" target="_blank" rel="noopener"><img src="https://dl.flathub.org/assets/badges/badge-en.png" alt=""></a>` : '';
     div.innerHTML = `
-      <img class="app-logo" src="${app.logo}" alt="${app.name} Logo" onerror="this.src='https://via.placeholder.com/64'">
+      <img class="app-logo" src="${app.logo}" alt="" onerror="this.src='https://via.placeholder.com/64'">
       <div class="app-info">
         <b>${app.name}</b>
         <span>${app.beschreibung}</span>
