@@ -4,6 +4,7 @@
     "autor": "M23Snezhok",
     "icon": "icons/vinyl.jpg",
     "beschreibung": "Vinyl is a simple and elegant adwaita music player, which aims to provide a simple codebase for developers, while simple users get the same or more features as in other music players.",
+    "kategorie": "Music",
     "flathub_id": "page.codeberg.M23Snezhok.Vinyl",
     "webseite": ""
   },
@@ -12,6 +13,7 @@
     "autor": "Jiri Eischmann",
     "icon": "icons/Meshy.jpg",
     "beschreibung": "MeshCore - Mesh network client. News without Internet, via wireless mesh.",
+    "kategorie": "Messaging",
     "flathub_id": "page.codeberg.sesivany.Meshy",
     "webseite": ""
   },
@@ -20,6 +22,7 @@
     "autor": "mondstern",
     "icon": "icons/acrylicons.jpg",
     "beschreibung": "Acrylic Icon Theme for Linux Desktops. Compatible with KDE, GNOME, Cinnamon, XFCE.",
+    "kategorie": "Tools",
     "flathub_id": "",
     "webseite": "https://acrylicons.codeberg.page/"
   },
@@ -28,6 +31,7 @@
     "autor": "kolunmi",
     "icon": "icons/Bazaar.jpg",
     "beschreibung": "Discover and manage apps.",
+    "kategorie": "Tools",
     "flathub_id": "io.github.kolunmi.Bazaar",
     "webseite": ""
   },
@@ -36,6 +40,7 @@
     "autor": "ckappgit",
     "icon": "icons/akizip.jpg",
     "beschreibung": "A modern front-end for 7-Zip on GNOME. Unpack and create archives.",
+    "kategorie": "Tools",
     "flathub_id": "com.github.ckappgit.Akizip",
     "webseite": ""
   }
