@@ -43,5 +43,14 @@
     "kategorie": "Tools",
     "flathub_id": "com.github.ckappgit.Akizip",
     "webseite": ""
+  },
+  {
+    "name": "Gajim",
+    "autor": "Gajim Team",
+    "icon": "icons/Gajim.jpg",
+    "beschreibung": "Fully-featured XMPP chat client.",
+    "kategorie": "Messaging",
+    "flathub_id": "org.gajim.Gajim",
+    "webseite": ""
   }
 ]
