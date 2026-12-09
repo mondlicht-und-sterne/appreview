@@ -3,7 +3,7 @@
     "name": "Vinyl",
     "autor": "M23Snezhok",
     "icon": "icons/vinyl.jpg",
-    "beschreibung": "Vinyl is a simple and elegant adwaita music player, which aims to provide a simple codebase for developers, while simple users get the same or more features as in other music players.",
+    "beschreibung": "Vinyl is a simple and elegant adwaita music player.",
     "kategorie": "Music",
     "flathub_id": "page.codeberg.M23Snezhok.Vinyl",
     "webseite": ""
