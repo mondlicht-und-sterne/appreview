@@ -1,18 +1,90 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>App Review</title>
-<link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>App Review - 149 Apps im Check ⭐</title>
+<style>
+  body { background: #121212; color: white; font-family: sans-serif; margin: 0; padding: 20px; }
+  h1 { text-align: center; }
+  p { text-align: center; color: #aaa; }
+  #filter { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 20px 0; }
+  .filter-btn { padding: 8px 16px; border-radius: 20px; border: 1px solid #555; background: #222; color: white; cursor: pointer; }
+  .filter-btn.aktiv { background: #a78bfa; color: black; border-color: #a78bfa; font-weight: bold; }
+  #apps { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px; max-width: 1100px; margin: 0 auto; }
+  .app-card { background: #1e1e1e; border-radius: 16px; padding: 16px; border: 1px solid #333; }
+  .app-card b { font-size: 18px; }
+  .app-card span { display: block; color: #aaa; font-size: 14px; margin-top: 4px; }
+  .kat { display: inline-block; margin-top: 10px; background: #333; padding: 4px 10px; border-radius: 12px; font-size: 12px; }
+</style>
 </head>
 <body>
-<div class="wrap">
-<h1>App Review</h1>
-<p class="sub">mondstern App Review</p>
-<input id="search" placeholder="🔍 App suchen..." oninput="render()">
-<div id="list"></div>
-<p class="footer">✦ Made with ♥ ✦<br></p>
-</div>
-<script src="app.js"></script>
+
+<h1>⭐ App Review</h1>
+<p>149 Apps im Check - nach Kategorie sortiert</p>
+
+<div id="filter"></div>
+<div id="apps"></div>
+
+<script>
+const apps = [
+  { name: "Beispiel Browser", beschreibung: "Beschreibung hier", kategorie: "Browser" },
+  { name: "Beispiel Video", beschreibung: "Beschreibung hier", kategorie: "Video" },
+  { name: "Beispiel Music", beschreibung: "Beschreibung hier", kategorie: "Music" },
+  { name: "Beispiel Calendar", beschreibung: "Beschreibung hier", kategorie: "Calendar" },
+  { name: "Beispiel Messaging", beschreibung: "Beschreibung hier", kategorie: "Messaging" }
+  // HIER kommen deine 149 Apps rein, immer so:
+  // { name: "Name", beschreibung: "...", kategorie: "Browser" },
+];
+
+let aktiveKategorie = 'alle';
+
+function zeigeFilter() {
+  const filterBox = document.getElementById('filter');
+  // Alle Kategorien automatisch sammeln, in deiner Reihenfolge
+  const reihenfolge = ["Browser", "Video", "Music", "Calendar", "Messaging"];
+  const gefunden = [...new Set(apps.map(a => a.kategorie))];
+  // Erst deine Reihenfolge, dann alle neuen Kategorien, die später dazu kommen
+  const kategorien = [...reihenfolge.filter(k => gefunden.includes(k)), ...gefunden.filter(k => !reihenfolge.includes(k))];
+
+  filterBox.innerHTML = '';
+  
+  const alleBtn = document.createElement('button');
+  alleBtn.className = 'filter-btn' + (aktiveKategorie === 'alle' ? ' aktiv' : '');
+  alleBtn.textContent = 'Alle';
+  alleBtn.onclick = () => filterKategorie('alle');
+  filterBox.appendChild(alleBtn);
+
+  kategorien.forEach(kat => {
+    const btn = document.createElement('button');
+    btn.className = 'filter-btn' + (aktiveKategorie === kat ? ' aktiv' : '');
+    btn.textContent = kat;
+    btn.onclick = () => filterKategorie(kat);
+    filterBox.appendChild(btn);
+  });
+}
+
+function zeigeApps() {
+  const box = document.getElementById('apps');
+  box.innerHTML = '';
+  apps.forEach(app => {
+    if(aktiveKategorie !== 'alle' && app.kategorie !== aktiveKategorie) return;
+    const div = document.createElement('div');
+    div.className = 'app-card';
+    div.dataset.kategorie = app.kategorie;
+    div.innerHTML = `<b>${app.name}</b><span>${app.beschreibung}</span><div class="kat">${app.kategorie}</div>`;
+    box.appendChild(div);
+  });
+}
+
+function filterKategorie(kat) {
+  aktiveKategorie = kat;
+  zeigeFilter();
+  zeigeApps();
+}
+
+zeigeFilter();
+zeigeApps();
+</script>
 </body>
 </html>
