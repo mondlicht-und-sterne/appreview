@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>App Review</title>
+<title>App Review ⭐</title>
 <style>
   body { background: #121212; color: white; font-family: sans-serif; margin: 0; padding: 20px; }
   h1 { text-align: center; }
@@ -19,15 +19,15 @@
   .app-info .autor { color: #888; font-size: 13px; margin-top: 2px; }
   .app-info span { display: block; color: #aaa; font-size: 14px; margin-top: 6px; line-height: 1.4; }
   .kat { display: inline-block; margin-top: 8px; background: #333; padding: 4px 10px; border-radius: 12px; font-size: 12px; }
-  .flathub-badge { display: block; margin-top: 10px; line-height: 0; }
-  .flathub-badge img { height: 28px; width: auto; display: block; }
+  .flathub-badge { display: block; margin-top: 10px; }
+  .flathub-badge img { width: 180px; height: auto; display: block; }
   .web-link { display: inline-block; margin-top: 10px; color: #a78bfa; font-size: 13px; text-decoration: none; }
 </style>
 </head>
 <body>
 
-<h1>App Review</h1>
-<p>painted Flathub Apps</p>
+<h1>⭐ App Review</h1>
+<p>149 Apps im Check - nach Kategorie sortiert</p>
 
 <div id="filter"></div>
 <div id="apps">Lade Apps...</div>
@@ -42,9 +42,6 @@ fetch('apps.json')
     apps = data;
     zeigeFilter();
     zeigeApps();
-  })
-  .catch(() => {
-    document.getElementById('apps').textContent = 'apps.json nicht gefunden!';
   });
 
 function zeigeFilter() {
@@ -74,7 +71,7 @@ function zeigeApps() {
     if(aktiveKategorie !== 'alle' && app.kategorie !== aktiveKategorie) return;
     const div = document.createElement('div');
     div.className = 'app-card';
-    const badge = app.flathub_id ? `<a class="flathub-badge" href="https://flathub.org/apps/${app.flathub_id}" target="_blank" rel="noopener"><img src="https://flathub.org/api/v1/badge?locale=en" alt=""></a>` : '';
+    const badge = app.flathub_id ? `<a class="flathub-badge" href="https://flathub.org/apps/${app.flathub_id}" target="_blank" rel="noopener"><img width="180" src="https://dl.flathub.org/assets/badges/badge-en.png" alt="Get it on Flathub"></a>` : '';
     const web = app.webseite ? `<a class="web-link" href="${app.webseite}" target="_blank" rel="noopener">🌐 Webseite →</a>` : '';
     div.innerHTML = `
       <img class="app-logo" src="${app.icon}" alt="" onerror="this.src='https://via.placeholder.com/64'">
