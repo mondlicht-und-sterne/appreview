@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>App Review - 149 Apps im Check ⭐</title>
+<title>App Review ⭐</title>
 <style>
   body { background: #121212; color: white; font-family: sans-serif; margin: 0; padding: 20px; }
   h1 { text-align: center; }
@@ -16,10 +16,12 @@
   .app-logo { width: 64px; height: 64px; border-radius: 0; object-fit: cover; background: #333; flex-shrink: 0; display: block; }
   .app-info { flex: 1; min-width: 0; }
   .app-info b { font-size: 17px; }
-  .app-info span { display: block; color: #aaa; font-size: 14px; margin-top: 4px; line-height: 1.4; }
+  .app-info .autor { color: #888; font-size: 13px; margin-top: 2px; }
+  .app-info span { display: block; color: #aaa; font-size: 14px; margin-top: 6px; line-height: 1.4; }
   .kat { display: inline-block; margin-top: 8px; background: #333; padding: 4px 10px; border-radius: 12px; font-size: 12px; }
   .flathub-badge { display: block; margin-top: 10px; line-height: 0; }
   .flathub-badge img { height: 28px; width: auto; display: block; }
+  .web-link { display: inline-block; margin-top: 10px; color: #a78bfa; font-size: 13px; text-decoration: none; }
 </style>
 </head>
 <body>
@@ -40,14 +42,11 @@ fetch('apps.json')
     apps = data;
     zeigeFilter();
     zeigeApps();
-  })
-  .catch(() => {
-    document.getElementById('apps').textContent = 'apps.json nicht gefunden!';
   });
 
 function zeigeFilter() {
   const filterBox = document.getElementById('filter');
-  const reihenfolge = ["Browser", "Video", "Music", "Calendar", "Messaging"];
+  const reihenfolge = ["Browser", "Video", "Music", "Calendar", "Messaging", "Tools"];
   const gefunden = [...new Set(apps.map(a => a.kategorie))];
   const kategorien = [...reihenfolge.filter(k => gefunden.includes(k)), ...gefunden.filter(k => !reihenfolge.includes(k))];
   filterBox.innerHTML = '';
@@ -72,15 +71,19 @@ function zeigeApps() {
     if(aktiveKategorie !== 'alle' && app.kategorie !== aktiveKategorie) return;
     const div = document.createElement('div');
     div.className = 'app-card';
-    div.dataset.kategorie = app.kategorie;
-    const badge = app.flathub ? `<a class="flathub-badge" href="${app.flathub}" target="_blank" rel="noopener"><img src="https://dl.flathub.org/assets/badges/badge-en.png" alt=""></a>` : '';
+    // Flathub Badge nur wenn flathub_id da ist
+    const badge = app.flathub_id ? `<a class="flathub-badge" href="https://flathub.org/apps/${app.flathub_id}" target="_blank" rel="noopener"><img src="https://dl.flathub.org/assets/badges/badge-en.png" alt=""></a>` : '';
+    // Webseite-Link nur wenn webseite da ist
+    const web = app.webseite ? `<a class="web-link" href="${app.webseite}" target="_blank" rel="noopener">🌐 Webseite →</a>` : '';
     div.innerHTML = `
-      <img class="app-logo" src="${app.logo}" alt="" onerror="this.src='https://via.placeholder.com/64'">
+      <img class="app-logo" src="${app.icon}" alt="" onerror="this.src='https://via.placeholder.com/64'">
       <div class="app-info">
         <b>${app.name}</b>
+        <div class="autor">von ${app.autor || ''}</div>
         <span>${app.beschreibung}</span>
-        <div class="kat">${app.kategorie}</div>
+        <div class="kat">${app.kategorie || ''}</div>
         ${badge}
+        ${web}
       </div>`;
     box.appendChild(div);
   });
