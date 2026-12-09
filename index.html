@@ -42,6 +42,9 @@ fetch('apps.json')
     apps = data;
     zeigeFilter();
     zeigeApps();
+  })
+  .catch(() => {
+    document.getElementById('apps').textContent = 'apps.json nicht gefunden!';
   });
 
 function zeigeFilter() {
@@ -71,9 +74,7 @@ function zeigeApps() {
     if(aktiveKategorie !== 'alle' && app.kategorie !== aktiveKategorie) return;
     const div = document.createElement('div');
     div.className = 'app-card';
-    // Flathub Badge nur wenn flathub_id da ist
-    const badge = app.flathub_id ? `<a class="flathub-badge" href="https://flathub.org/apps/${app.flathub_id}" target="_blank" rel="noopener"><img src="https://dl.flathub.org/assets/badges/badge-en.png" alt=""></a>` : '';
-    // Webseite-Link nur wenn webseite da ist
+    const badge = app.flathub_id ? `<a class="flathub-badge" href="https://flathub.org/apps/${app.flathub_id}" target="_blank" rel="noopener"><img src="https://flathub.org/api/v1/badge?locale=en" alt=""></a>` : '';
     const web = app.webseite ? `<a class="web-link" href="${app.webseite}" target="_blank" rel="noopener">🌐 Webseite →</a>` : '';
     div.innerHTML = `
       <img class="app-logo" src="${app.icon}" alt="" onerror="this.src='https://via.placeholder.com/64'">
